@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>전산회계 2급 퀴즈 게임</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7ff;
+  text-align: center;
+}
+#box {
+  width: 750px;
+  margin: 40px auto;
+  background: white;
+  border: 3px solid #333;
+  border-radius: 15px;
+  padding: 30px;
+}
+h1 { color: #174a7c; }
+#question {
+  font-size: 26px;
+  font-weight: bold;
+  margin: 30px;
+}
+button {
+  display: block;
+  width: 500px;
+  margin: 12px auto;
+  padding: 15px;
+  font-size: 20px;
+  border-radius: 10px;
+  border: 2px solid #174a7c;
+  background: #ffffff;
+  cursor: pointer;
+}
+button:hover {
+  background: #dceeff;
+}
+#info {
+  font-size: 22px;
+  margin-top: 20px;
+}
+#result {
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<div id="box">
+  <h1>🧾 전산회계 2급 퀴즈 게임</h1>
+
+  <div id="info">
+    문제 <span id="num">1</span> / <span id="total">10</span>
+    | 점수: <span id="score">0</span>
+  </div>
+
+  <div id="question"></div>
+
+  <div id="choices"></div>
+
+  <div id="result"></div>
+</div>
+
+<script>
+const quiz = [
+  {
+    q: "회계에서 기업이 소유한 재산을 무엇이라고 할까요?",
+    c: ["자산", "부채", "비용", "수익"],
+    a: "자산"
+  },
+  {
+    q: "회계에서 갚아야 할 빚을 무엇이라고 할까요?",
+    c: ["자본", "부채", "수익", "비용"],
+    a: "부채"
+  },
+  {
+    q: "자산 = 부채 + 무엇일까요?",
+    c: ["비용", "수익", "자본", "매출"],
+    a: "자본"
+  },
+  {
+    q: "거래를 차변과 대변으로 나누어 기록하는 것을 무엇이라고 할까요?",
+    c: ["분개", "결산", "전기", "마감"],
+    a: "분개"
+  },
+  {
+    q: "상품을 판매하고 받은 금액은 어떤 계정에 해당할까요?",
+    c: ["매입", "매출", "급여", "임차료"],
+    a: "매출"
+  },
+  {
+    q: "직원에게 지급하는 돈은 어떤 비용 계정일까요?",
+    c: ["급여", "상품", "자본금", "외상매출금"],
+    a: "급여"
+  },
+  {
+    q: "현금으로 상품을 구입하면 증가하는 계정은?",
+    c: ["상품", "매출", "부채", "자본"],
+    a: "상품"
+  },
+  {
+    q: "외상으로 상품을 판매했을 때 사용하는 계정은?",
+    c: ["외상매입금", "외상매출금", "미지급금", "선수금"],
+    a: "외상매출금"
+  },
+  {
+    q: "외상으로 상품을 구입했을 때 사용하는 계정은?",
+    c: ["외상매출금", "외상매입금", "미수금", "선급금"],
+    a: "외상매입금"
+  },
+  {
+    q: "일정 기간 동안의 수익과 비용을 나타내는 재무제표는?",
+    c: ["재무상태표", "손익계산서", "분개장", "시산표"],
+    a: "손익계산서"
+  }
+];
+
+let current = 0;
+let score = 0;
+
+document.getElementById("total").innerText = quiz.length;
+
+function showQuestion() {
+  document.getElementById("num").innerText = current + 1;
+  document.getElementById("question").innerText = quiz[current].q;
+  document.getElementById("result").innerText = "";
+
+  const choicesDiv = document.getElementById("choices");
+  choicesDiv.innerHTML = "";
+
+  quiz[current].c.forEach(choice => {
+    const btn = document.createElement("button");
+    btn.innerText = choice;
+    btn.onclick = () => checkAnswer(choice);
+    choicesDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(choice) {
+  if (choice === quiz[current].a) {
+    score += 10;
+    document.getElementById("score").innerText = score;
+    document.getElementById("result").innerText = "정답입니다!";
+    document.getElementById("result").style.color = "blue";
+  } else {
+    document.getElementById("result").innerText = "오답입니다! 정답: " + quiz[current].a;
+    document.getElementById("result").style.color = "red";
+  }
+
+  setTimeout(() => {
+    current++;
+
+    if (current < quiz.length) {
+      showQuestion();
+    } else {
+      endGame();
+    }
+  }, 1200);
+}
+
+function endGame() {
+  document.getElementById("question").innerText = "게임 종료!";
+  document.getElementById("choices").innerHTML = "";
+  document.getElementById("result").style.color = "black";
+  document.getElementById("result").innerText =
+    "최종 점수는 " + score + "점입니다.";
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
